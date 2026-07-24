@@ -92,6 +92,10 @@ class ExportViewModel(
     fun submitName(rawName: String) {
         val name = rawName.trim()
         if (name.isEmpty()) return // stay on the naming screen — an empty name has nowhere good to go
+        if (sequence.cells.none { it }) {
+            state.value = ExportUiState.SaveFailed("Add at least one note to the grid before exporting.")
+            return
+        }
         viewModelScope.launch {
             val id = entryId ?: UUID.randomUUID().toString()
             val savedList = store.loadSaved()

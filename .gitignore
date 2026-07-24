@@ -5,6 +5,7 @@ build/
 !**/src/test/**/build/
 local.properties
 local/
+gradle/gradle-daemon-jvm.properties
 
 ### IntelliJ IDEA ###
 .idea/
