@@ -26,14 +26,13 @@ adb shell getprop ro.product.model          # guard: confirm it's the device you
 
 ## Build
 
-`tool/lighttool.toml`'s `serverPackage` must match the target — `com.thelightphone.sdk.emulator` for the AVD, `com.lightos` for a real LP3. **This is easy to forget and there's no error if you do** — the app will bind to the wrong server package. The committed value is `com.lightos` (the shippable state — CI fails any PR to main whose committed `serverPackage` is not `com.lightos`). The driver's `flip` command sets it locally for whichever target you're testing against:
+`tool/lighttool.toml`'s `serverPackage` must match the target — `com.thelightphone.sdk.emulator` for the AVD, `com.lightos` for a real LP3. **This is easy to forget and there's no error if you do** — the app will bind to the wrong server package. The committed value is `com.lightos` (the shippable state — CI fails any PR to main whose committed `serverPackage` is not `com.lightos`), so LP3 builds need no local edit at all:
 
 ```bash
-.claude/skills/run-ringtone-studio/driver.sh flip lp3   # or: flip avd
 .claude/skills/run-ringtone-studio/driver.sh build      # gradlew :tool:installDebug on $ANDROID_SERIAL
 ```
 
-For AVD work, `flip avd` is a deliberately temporary, uncommitted local edit — restore it before committing with `git checkout -- tool/lighttool.toml` (this restores whatever the repo actually committed, not a hardcoded constant; `flip avd` itself only writes the emulator value and has no notion of the committed state, so it cannot be used to "restore"). Forgetting to restore breaks your next AVD session — immediate, local, and harmless — which is a much safer failure mode than shipping an APK whose committed `serverPackage` can't bind to LightOS on real hardware.
+For AVD work, edit `tool/lighttool.toml` directly — set `serverPackage` to `com.thelightphone.sdk.emulator` — and restore it before committing with `git checkout -- tool/lighttool.toml` (this restores whatever the repo actually committed). `git status` showing `tool/lighttool.toml` as modified is the visible reminder to restore it. Forgetting to restore breaks your next AVD session — immediate, local, and harmless — which is a much safer failure mode than shipping an APK whose committed `serverPackage` can't bind to LightOS on real hardware; CI is also a backstop, since it fails any PR to main whose committed value isn't `com.lightos`.
 
 ## Run (agent path)
 
@@ -44,7 +43,6 @@ For AVD work, `flip avd` is a deliberately temporary, uncommitted local edit —
 
 | command | what it does |
 |---|---|
-| `flip <lp3\|avd>` | set `tool/lighttool.toml`'s `serverPackage` for the target |
 | `build` | `gradlew :tool:installDebug` on `$ANDROID_SERIAL` |
 | `launch` | `am start` the tool, then waits out the SDK's loading interstitial (see Gotchas) |
 | `killstart` | hard `am force-stop` + relaunch — the real persistence test, not just backgrounding |
