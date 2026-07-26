@@ -9,7 +9,6 @@ cd "$(dirname "$0")/../../.."   # .claude/skills/run-ringtone-studio -> repo roo
 
 PKG="dev.tyler.ringtonestudio"
 ACTIVITY="$PKG/com.thelightphone.sdk.LightActivity"
-TOML="tool/lighttool.toml"
 
 # Single-quote a value for safe interpolation into a REMOTE (device) shell
 # command line — `adb shell` joins all its argv into one string and re-parses
@@ -27,19 +26,12 @@ require_serial() {
   fi
 }
 
-cmd_flip() {
-  # flip <lp3|avd> — set tool/lighttool.toml's serverPackage for the target.
-  case "${1:-}" in
-    lp3) target="com.lightos" ;;
-    avd) target="com.thelightphone.sdk.emulator" ;;
-    *) echo "usage: driver.sh flip <lp3|avd>" >&2; exit 1 ;;
-  esac
-  sed -i '' -E "s/^serverPackage = \"[^\"]*\"/serverPackage = \"$target\"/" "$TOML"
-  grep serverPackage "$TOML"
-}
-
 cmd_build() {
-  # build — installDebug on $ANDROID_SERIAL. Run `flip` first if targeting the LP3.
+  # build — installDebug on $ANDROID_SERIAL. The committed serverPackage
+  # already targets the LP3, so no action is needed for device builds. For
+  # AVD work, temporarily set tool/lighttool.toml's serverPackage to
+  # "com.thelightphone.sdk.emulator" and restore it with
+  # `git checkout -- tool/lighttool.toml` before committing.
   require_serial
   ./gradlew :tool:installDebug --console=plain
 }
@@ -115,7 +107,6 @@ cmd_uninstall() {
 }
 
 case "${1:-}" in
-  flip) shift; cmd_flip "$@" ;;
   build) cmd_build ;;
   launch) cmd_launch ;;
   killstart) cmd_killstart ;;
@@ -127,7 +118,7 @@ case "${1:-}" in
   audio-log) shift; cmd_audio_log "$@" ;;
   uninstall) cmd_uninstall ;;
   *)
-    echo "usage: driver.sh <flip|build|launch|killstart|screenshot|tap|type|ringtones|ringtone-uri|audio-log|uninstall> [args...]" >&2
+    echo "usage: driver.sh <build|launch|killstart|screenshot|tap|type|ringtones|ringtone-uri|audio-log|uninstall> [args...]" >&2
     exit 1
     ;;
 esac

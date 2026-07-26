@@ -42,7 +42,7 @@ label       = "Ringtone Studio"
 versionCode = 1
 versionName = "0.1.0"
 permissions = []                            # v1 needs nothing; RECORD_AUDIO only if the v2 mic idea lands
-serverPackage = "com.lightos"               # committed/shippable value — CI fails any PR to main whose committed serverPackage isn't this; flip locally to "com.thelightphone.sdk.emulator" for AVD work, restore with `git checkout -- tool/lighttool.toml`
+serverPackage = "com.lightos"               # committed/shippable value — CI fails any PR to main whose committed serverPackage isn't this; for AVD work, edit this line locally to "com.thelightphone.sdk.emulator" and restore with `git checkout -- tool/lighttool.toml`
 ```
 
 ## Architecture
