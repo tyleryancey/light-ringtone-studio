@@ -34,7 +34,7 @@ cmd_flip() {
     avd) target="com.thelightphone.sdk.emulator" ;;
     *) echo "usage: driver.sh flip <lp3|avd>" >&2; exit 1 ;;
   esac
-  sed -i '' -E "s/serverPackage = \"[^\"]*\"/serverPackage = \"$target\"/" "$TOML"
+  sed -i '' -E "s/^serverPackage = \"[^\"]*\"/serverPackage = \"$target\"/" "$TOML"
   grep serverPackage "$TOML"
 }
 
