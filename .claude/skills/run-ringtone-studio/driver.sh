@@ -5,7 +5,7 @@
 set -euo pipefail
 
 ORIG_PWD="$PWD"
-cd "$(dirname "$0")/../../.."   # .claude/skills/run-ringtone-studio -> worktree root
+cd "$(dirname "$0")/../../.."   # .claude/skills/run-ringtone-studio -> repo root
 
 PKG="dev.tyler.ringtonestudio"
 ACTIVITY="$PKG/com.thelightphone.sdk.LightActivity"
@@ -65,7 +65,7 @@ cmd_killstart() {
 cmd_screenshot() {
   # screenshot <path> — full PNG via exec-out (no on-device temp file).
   # A relative path is resolved against the caller's original directory, not
-  # this script's (the script cd's to the worktree root on startup).
+  # this script's (the script cd's to the repo root on startup).
   require_serial
   local out="${1:?usage: driver.sh screenshot <output-path>}"
   case "$out" in

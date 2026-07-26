@@ -3,7 +3,7 @@ name: run-ringtone-studio
 description: Build, install, launch, and drive Ringtone Studio (the LightOS tool in this repo) on a connected AVD emulator or physical Light Phone 3. Use when asked to run, start, build, screenshot, or interact with Ringtone Studio, or to test something on the LP3/AVD.
 ---
 
-This is an Android app for LightOS (Light Phone 3), built with the SDK's Gradle plugin and driven entirely through `adb` — there is no web/desktop equivalent. Drive it via `.claude/skills/run-ringtone-studio/driver.sh`, which wraps `adb`/`gradlew` for build, install, launch, tap/type input, screenshots, and the LightOS-specific checks (ringtone URI, on-device file listing, audio player lifecycle). All paths below are relative to the worktree root (where `gradlew`/`settings.gradle.kts` live), not to this skill directory.
+This is an Android app for LightOS (Light Phone 3), built with the SDK's Gradle plugin and driven entirely through `adb` — there is no web/desktop equivalent. Drive it via `.claude/skills/run-ringtone-studio/driver.sh`, which wraps `adb`/`gradlew` for build, install, launch, tap/type input, screenshots, and the LightOS-specific checks (ringtone URI, on-device file listing, audio player lifecycle). All paths below are relative to the repo root (where `gradlew`/`settings.gradle.kts` live), not to this skill directory.
 
 ## Prerequisites
 
@@ -26,14 +26,14 @@ adb shell getprop ro.product.model          # guard: confirm it's the device you
 
 ## Build
 
-`tool/lighttool.toml`'s `serverPackage` must match the target — `com.thelightphone.sdk.emulator` for the AVD, `com.lightos` for a real LP3. **This is easy to forget and there's no error if you do** — the app will bind to the wrong server package. The driver's `flip` command handles it and reverts cleanly:
+`tool/lighttool.toml`'s `serverPackage` must match the target — `com.thelightphone.sdk.emulator` for the AVD, `com.lightos` for a real LP3. **This is easy to forget and there's no error if you do** — the app will bind to the wrong server package. The committed value is `com.lightos` (the shippable state — CI fails any PR to main whose committed `serverPackage` is not `com.lightos`). The driver's `flip` command sets it locally for whichever target you're testing against:
 
 ```bash
 .claude/skills/run-ringtone-studio/driver.sh flip lp3   # or: flip avd
 .claude/skills/run-ringtone-studio/driver.sh build      # gradlew :tool:installDebug on $ANDROID_SERIAL
 ```
 
-Flip back to `avd` when done — the checked-in default targets the AVD, and leaving it on `com.lightos` will break the next AVD session.
+For AVD work, `flip avd` is a deliberately temporary, uncommitted local edit — restore it before committing with `git checkout -- tool/lighttool.toml` (this restores whatever the repo actually committed, not a hardcoded constant; `flip avd` itself only writes the emulator value and has no notion of the committed state, so it cannot be used to "restore"). Forgetting to restore breaks your next AVD session — immediate, local, and harmless — which is a much safer failure mode than shipping an APK whose committed `serverPackage` can't bind to LightOS on real hardware.
 
 ## Run (agent path)
 

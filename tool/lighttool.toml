@@ -4,4 +4,5 @@ label       = "Ringtone Studio"
 versionCode = 1
 versionName = "0.1.0"
 permissions = []                            # v1 needs nothing; RECORD_AUDIO only if the v2 mic idea lands
-serverPackage = "com.thelightphone.sdk.emulator"  # flip to "com.lightos" for the LP3
+serverPackage = "com.lightos"
+# serverPackage = "com.thelightphone.sdk.emulator"
