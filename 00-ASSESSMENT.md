@@ -76,14 +76,14 @@ Portfolio note: `examples/authenticator` now exists in the SDK — the 2FA idea 
 ## 3. Recommended order
 
 1. **Tides** — smallest network tool; exercises Ktor + cache + `@LightJob` with the weather example as a template. A confidence rep for Claude Code.
-2. **Sun & Sky** — pure-JVM math engine with hard test vectors; strongest Tool Library submission (zero risk, high charm) alongside Light Wiki in the Aug–Sep window.
+2. **Sun & Sky** — pure-JVM math engine with hard test vectors; strongest Tool Library submission (zero risk, high charm) alongside Cyclopedia in the Aug–Sep window.
 3. **Ringtone Studio** — the flagship; resolve the fileShare write path in Phase 0, then it's a clean run. Second submission candidate.
 4. **QR Drop** — infrastructure that makes every later tool (and daily life) better; companion page ships on GitHub Pages.
 5. **Cycle Tracker** — high want, unclaimed; take the time to get the copy and deletion story right.
 6. **Correspondence Chess** — when Tyler wants to run a relay.
 7. **Parking Pin / Ride Computer** — the moment `rg -i location sdk/` stops coming back empty.
 
-For the vetting window: submit 2–3 polished tools, not 6 rough ones. Wiki + Sun & Sky + (Ringtone Studio or Tides) is the strongest slate; each brief ends with its defense paragraph seed.
+For the vetting window: submit 2–3 polished tools, not 6 rough ones. Cyclopedia + Sun & Sky + (Ringtone Studio or Tides) is the strongest slate; each brief ends with its defense paragraph seed.
 
 ## 4. Shared Phase-0 (first Claude Code session per repo)
 
